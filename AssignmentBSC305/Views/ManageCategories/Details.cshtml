@@ -1,0 +1,95 @@
+﻿@model AssignmentBSC305.Models.Category
+
+@{
+    ViewData["Title"] = "Category Details";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktMGfIWGglrZQ59kPHe7WFRv9Jl9KKT1Aq8FMOe9g" crossorigin="anonymous">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="text-center mb-4">
+            <h1 class="text-primary">@ViewData["Title"]</h1>
+        </div>
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                <h4 class="card-title">Category Information</h4>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-3 fw-bold">Category Name:</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.CategoryName)</dd>
+
+                    <dt class="col-sm-3 fw-bold">Description:</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Description)</dd>
+
+                    <dt class="col-sm-3 fw-bold">Picture:</dt>
+                    <dd class="col-sm-9">
+                        @{
+                            byte[] pictureData = Model.Picture;
+                            if (pictureData != null)
+                            {
+                                string base64Image = Convert.ToBase64String(pictureData);
+                                <img src="data:image/jpeg;base64,@base64Image" alt="Category Image" class="img-thumbnail" style="width: 150px; height: auto;" />
+                            }
+                            else
+                            {
+                                <span class="text-muted">No Image</span>
+                            }
+                        }
+                    </dd>
+                </dl>
+            </div>
+        </div>
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-secondary text-white">
+                <h4 class="card-title">Products in This Category</h4>
+            </div>
+            <div class="card-body">
+                @if (ViewBag.Products.Count > 0)
+                {
+                    <table class="table table-bordered table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Product Name</th>
+                                <th>Price</th>
+                                <th>Quantity Available</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var product in ViewBag.Products)
+                            {
+                                <tr>
+                                    <td>@product.ProductName</td>
+                                    <td>@product.UnitPrice.ToString("C")</td>
+                                    <td>@product.UnitsInStock</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <p class="text-muted">No products are currently linked to this category.</p>
+                }
+            </div>
+        </div>
+        <div class="text-center">
+            <a asp-action="EditCategory" asp-route-id="@Model?.CategoryId" class="btn btn-warning btn-lg me-2">Edit Category</a>
+            <a asp-action="CategoriesList" class="btn btn-secondary btn-lg">Back to List</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

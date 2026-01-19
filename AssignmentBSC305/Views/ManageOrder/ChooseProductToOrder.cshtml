@@ -1,0 +1,115 @@
+﻿@{
+    ViewData["Title"] = "ChooseProductToOrder";
+}
+
+<h1>Manage Client Order (Order #: @(ViewBag.OrderId))</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Product ID</th>
+            <th>Product Name</th>
+            <th>Quantity Per Unit</th>
+            <th>Unit Price</th>
+            <th>Quantity</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody id="productList"></tbody>
+</table>
+
+<h2>Order Details</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Product ID</th>
+            <th>Product Name</th>
+            <th>Quantity</th>
+            <th>Unit Price</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var detail in ViewBag.OrderDetails)
+        {
+            <tr>
+                <td>@detail.ProductId</td>
+                <td>@detail.ProductName</td>
+                <td>@detail.Quantity</td>
+                <td>@detail.UnitPrice</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<script src="/lib/jquery/dist/jquery.min.js"></script>
+<script>
+    $(function () {;
+        $.ajax({
+            type: "GET",
+            url: "/ManageOrder/GetProductList",
+            success: function (data) {
+                $.each(data, function (index, product) {
+                    $("#productList").append(`
+                    <tr>
+                        <td>${product.productId}</td>
+                        <td>${product.productName}</td>
+                        <td>${product.quantityPerUnit}</td>
+                        <td>${product.unitPrice}</td>
+                        <td>
+                            <button class="btn btn-secondary decrease-quantity">-</button>
+                            <span class="quantity" data-id="${product.productId}">1</span>
+                            <button class="btn btn-secondary increase-quantity">+</button>
+                        </td>
+                        <td>
+                            <button class="btn btn-success add-to-order"
+                                    data-id="${product.productId}"
+                                    data-name="${product.productName}"
+                                    data-price="${product.unitPrice}">
+                                Add to Order
+                            </button>
+                        </td>
+                    </tr>
+                `);
+                });
+                        // Handle quantity increase/decrease
+                        $(".increase-quantity").click(function () {
+                            var quantitySpan = $(this).prev();
+                            var quantity = parseInt(quantitySpan.text());
+                            quantitySpan.text(quantity + 1);
+                        });
+
+                        $(".decrease-quantity").click(function () {
+                            var quantitySpan = $(this).next();
+                            var quantity = parseInt(quantitySpan.text());
+                            if (quantity > 1) {
+                                quantitySpan.text(quantity - 1);
+                            }
+                        });
+                        // Add product to order
+                        $(".add-to-order").click(function () {
+                            var productId = $(this).data("id");
+                            var productName = $(this).data("name");
+                            var unitPrice = $(this).data("price");
+                            var quantity = parseInt($(`.quantity[data-id="${productId}"]`).text());
+
+                            $.ajax({
+                                type: "POST",
+                                url: "/ManageOrder/AddProductToOrder",
+                                data: {
+                                    OrderId: @ViewBag.OrderId,
+                                    ProductId: productId,
+                                    Quantity: quantity
+                                },
+                                success: function (response) {
+                                    alert(response);
+                                }
+                            });
+                        });
+            },
+            error: function () {
+                alert("Failed to load product list. Please try again.");
+            }
+        });
+
+    });
+</script>

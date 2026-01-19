@@ -1,0 +1,10 @@
+﻿@model AssignmentBSC305.Models.Region
+
+<h2>Delete Confirmation</h2>
+<p>Are you sure you want to delete the region: @Model.RegionDescription?</p>
+
+<form asp-action="DeleteRegion" method="post">
+    <input type="hidden" asp-for="RegionId" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="RegionList" class="btn btn-secondary">Cancel</a>
+</form>

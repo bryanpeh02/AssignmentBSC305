@@ -1,0 +1,63 @@
+﻿@{
+	ViewData["Title"] = "Home Page";
+}
+
+
+<style>
+
+    .card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease-in-out;
+}
+.card i {
+    transition: color 0.3s ease;
+}
+.card:hover i {
+    color: #fff;
+}
+
+</style>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@ViewData["Title"]</title>
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktMGfIWGglrZQ59kPHe7WFRv9Jl9KKT1Aq8FMOe9g" crossorigin="anonymous">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+
+
+<div class="container py-5">
+	<div class="text-center mb-5">
+		<h1 class="display-4 text-primary fw-bold">Welcome to Our Dashboard</h1>
+		<p class="text-muted">Manage your resources efficiently with our intuitive interface.</p>
+	</div>
+
+	<div class="row g-4">
+		@foreach (var item in new[] {
+		new { Icon = "fas fa-map-marker-alt", Color = "primary", Title = "Region List", Controller = "ManageRegion", Action = "RegionList" },
+		new { Icon = "fas fa-users", Color = "success", Title = "Employee List", Controller = "ManageEmployees", Action = "EmployeesList" },
+		new { Icon = "fas fa-tags", Color = "info", Title = "Category List", Controller = "ManageCategories", Action = "CategoriesList" },
+		new { Icon = "fas fa-boxes", Color = "warning", Title = "Product List", Controller = "ManageProduct", Action = "ProductList" },
+		new { Icon = "fas fa-shopping-cart", Color = "danger", Title = "Order List", Controller = "ManageOrder", Action = "OrderList" },
+		new { Icon = "fas fa-truck", Color = "secondary", Title = "Supplier List", Controller = "ManageSupplier", Action = "SupplierList" },
+		new { Icon = "fas fa-ship", Color = "dark", Title = "Shipper List", Controller = "ManageShipper", Action = "ShipperList" },
+		new { Icon = "fas fa-user", Color = "primary", Title = "Customer List", Controller = "ManageCustomer", Action = "CustomerList" },
+		new { Icon = "fas fa-user", Color = "success", Title = "Territory List", Controller = "ManageTerritory", Action = "TerritoryList" }
+		})
+		{
+			<div class="col-md-6 col-lg-4">
+				<a class="text-decoration-none" asp-area="" asp-controller="@item.Controller" asp-action="@item.Action">
+					<div class="card border-0 shadow-sm rounded">
+						<div class="card-body text-center p-4">
+							<i class="@item.Icon text-@item.Color display-4 mb-3"></i>
+							<h5 class="card-title text-dark">@item.Title</h5>
+						</div>
+					</div>
+				</a>
+			</div>
+		}
+	</div>
+</div>

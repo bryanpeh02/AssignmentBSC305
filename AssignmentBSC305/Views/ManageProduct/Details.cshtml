@@ -1,0 +1,76 @@
+﻿@model AssignmentBSC305.Models.Product
+
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktMGfIWGglrZQ59kPHe7WFRv9Jl9KKT1Aq8FMOe9g" crossorigin="anonymous">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="text-primary">@ViewData["Title"]</h1>
+            <a asp-action="ProductList" class="btn btn-secondary">Back to List</a>
+        </div>
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4>Product Information</h4>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-4">Product Name</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.ProductName)</dd>
+
+                    <dt class="col-sm-4">Quantity Per Unit</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.QuantityPerUnit)</dd>
+
+                    <dt class="col-sm-4">Unit Price</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.UnitPrice)</dd>
+
+                    <dt class="col-sm-4">Units In Stock</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.UnitsInStock)</dd>
+
+                    <dt class="col-sm-4">Units On Order</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.UnitsOnOrder)</dd>
+
+                    <dt class="col-sm-4">Reorder Level</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.ReorderLevel)</dd>
+
+                    <dt class="col-sm-4">Discontinued</dt>
+                    <dd class="col-sm-8">
+                        @if (Model.Discontinued)
+                        {
+                            <span class="badge bg-danger">Yes</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">No</span>
+                        }
+                    </dd>
+
+                    <dt class="col-sm-4">Category</dt>
+                    <dd class="col-sm-8">@Model.Category?.CategoryName</dd>
+
+                    <dt class="col-sm-4">Supplier</dt>
+                    <dd class="col-sm-8">@Model.Supplier?.CompanyName</dd>
+                </dl>
+            </div>
+            <div class="card-footer text-end">
+                <a asp-action="EditProduct" asp-route-ProductId="@Model?.ProductId" class="btn btn-primary">Edit</a>
+                <a asp-action="ProductList" class="btn btn-secondary">Back to List</a>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

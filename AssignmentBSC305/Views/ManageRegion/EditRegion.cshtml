@@ -1,0 +1,41 @@
+﻿@model AssignmentBSC305.Models.Region
+
+@{
+    ViewData["Title"] = "EditRegion";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Edit Region</h3>
+                </div>
+                <div class="card-body">
+                    <form asp-action="EditRegion">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <input type="hidden" asp-for="RegionId" />
+
+                        <div class="mb-3">
+                            <label asp-for="RegionDescription" class="form-label fw-bold"></label>
+                            <input asp-for="RegionDescription" class="form-control" />
+                            <span asp-validation-for="RegionDescription" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="RegionList" class="btn btn-secondary">Back to List</a>
+                            <input type="submit" value="Save" class="btn btn-primary" />
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

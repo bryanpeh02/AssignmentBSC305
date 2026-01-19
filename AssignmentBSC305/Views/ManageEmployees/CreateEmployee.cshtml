@@ -1,0 +1,125 @@
+﻿@model AssignmentBSC305.Models.Employee
+
+@{
+    ViewData["Title"] = "Create Employee";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktMGfIWGglrZQ59kPHe7WFRv9Jl9KKT1Aq8FMOe9g" crossorigin="anonymous">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+
+<h1>Create Employee</h1>
+
+<h4>Employee Details</h4>
+<hr />
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="CreateEmployee" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="LastName" class="control-label">Last Name</label>
+                <input asp-for="LastName" class="form-control" />
+                <span asp-validation-for="LastName" class="text-danger small"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="FirstName" class="control-label">First Name</label>
+                <input asp-for="FirstName" class="form-control" />
+                <span asp-validation-for="FirstName" class="text-danger small"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Title" class="control-label">Job Title</label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger small"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="TitleOfCourtesy" class="control-label">Title of Courtesy</label>
+                <input asp-for="TitleOfCourtesy" class="form-control" />
+                <span asp-validation-for="TitleOfCourtesy" class="text-danger small"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="BirthDate" class="control-label">Birth Date</label>
+                <input asp-for="BirthDate" class="form-control datepicker" />
+                <span asp-validation-for="BirthDate" class="text-danger small"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="HireDate" class="control-label">Hire Date</label>
+                <input asp-for="HireDate" class="form-control datepicker" />
+                <span asp-validation-for="HireDate" class="text-danger small"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Address" class="control-label">Address</label>
+                <input asp-for="Address" class="form-control" />
+                <span asp-validation-for="Address" class="text-danger small"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="City" class="control-label">City</label>
+                <input asp-for="City" class="form-control" />
+                <span asp-validation-for="City" class="text-danger small"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Region" class="control-label">Region</label>
+                <input asp-for="Region" class="form-control" />
+                <span asp-validation-for="Region" class="text-danger small"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="PostalCode" class="control-label">Postal Code</label>
+                <input asp-for="PostalCode" class="form-control" />
+                <span asp-validation-for="PostalCode" class="text-danger small"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Country" class="control-label">Country</label>
+                <input asp-for="Country" class="form-control" />
+                <span asp-validation-for="Country" class="text-danger small"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="HomePhone" class="control-label">Home Phone</label>
+                <input asp-for="HomePhone" class="form-control" />
+                <span asp-validation-for="HomePhone" class="text-danger small"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Extension" class="control-label">Extension</label>
+                <input asp-for="Extension" class="form-control" />
+                <span asp-validation-for="Extension" class="text-danger small"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Photo" class="control-label">Upload Image (PNG, JPG, etc.)</label>
+                <input type="file" name="photo" class="form-control" />
+                <span asp-validation-for="Photo" class="text-danger small"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Notes" class="control-label">Notes</label>
+                <textarea asp-for="Notes" class="form-control"></textarea>
+                <span asp-validation-for="Notes" class="text-danger small"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Create Employee" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="EmployeesList" class="btn btn-secondary">Back to List</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
